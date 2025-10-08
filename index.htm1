@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 确保网页在手机和电脑上都能良好显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的简单小站</title>
+    
+    <!-- 引入 Tailwind CSS，让我们快速美化页面和实现响应式设计 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // 配置 Tailwind，设置默认字体
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-yellow-50 min-h-screen flex items-center justify-center p-4">
+
+    <!-- 主卡片容器：居中，有圆角和阴影 -->
+    <div class="w-full max-w-lg bg-white shadow-2xl rounded-2xl p-6 sm:p-8 border border-yellow-200">
+
+        <!-- 头部 - 欢迎信息 -->
+        <header class="text-center mb-6">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-indigo-600 mb-2">🎉 欢迎！</h1>
+            <p class="text-gray-600 text-lg">这是我亲手搭建的第一个网页！</p>
+        </header>
+
+        <!-- 内容区域 -->
+        <main class="space-y-4">
+            <section class="p-4 bg-indigo-50 rounded-xl">
+                <h2 class="text-xl font-semibold text-indigo-700 mb-2">💡 页面小知识</h2>
+                <p class="text-gray-700 text-base">
+                    这个页面由 **HTML** 负责结构，**CSS (Tailwind)** 负责样式和响应式布局，让它在各种设备上都好看。
+                </p>
+            </section>
+
+            <!-- 互动按钮 -->
+            <div class="text-center pt-4">
+                <button id="funButton" 
+                        class="px-6 py-3 bg-fuchsia-500 text-white font-bold rounded-full shadow-lg 
+                               hover:bg-fuchsia-600 transition duration-300 transform hover:scale-105 
+                               focus:outline-none focus:ring-4 focus:ring-fuchsia-300">
+                    点我发现一个小秘密
+                </button>
+                <!-- 秘密消息，默认隐藏 -->
+                <p id="secretMessage" class="mt-4 text-xl font-bold text-green-700 hidden">
+                    ✨ 秘密是：你真棒！继续学习编程吧！✨
+                </p>
+            </div>
+        </main>
+
+        <!-- 底部 -->
+        <footer class="mt-8 pt-4 border-t border-yellow-200 text-center text-sm text-gray-500">
+            <p>这个小站是为你定制的，希望你喜欢！</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript 脚本：让按钮有反应 -->
+    <script>
+        // 找到按钮和消息元素
+        const button = document.getElementById('funButton');
+        const message = document.getElementById('secretMessage');
+
+        // 定义点击事件的函数
+        function showSecret() {
+            // 移除 'hidden' 类，让消息显示出来
+            message.classList.remove('hidden');
+            
+            // 改变按钮的文本和样式
+            button.textContent = '秘密已揭晓！';
+            button.classList.remove('bg-fuchsia-500', 'hover:bg-fuchsia-600');
+            button.classList.add('bg-gray-400', 'cursor-not-allowed');
+            button.disabled = true; // 禁用按钮
+        }
+
+        // 监听按钮的点击事件
+        button.addEventListener('click', showSecret);
+    </script>
+
+</body>
+</html>
